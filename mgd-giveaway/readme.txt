@@ -41,6 +41,7 @@ Eine spätere WordPress.org-Ausgabe wird getrennt vorbereitet und enthält weder
 * Neues einheitliches Layout, Farben nur Schwarz, Weiß und Rot.
 * Fehler behoben: Anmeldung im Formular mit JavaScript.
 * Dunkler Modus und Handy-Ansicht verbessert.
+* Anmeldung nur noch einmal gespeichert, Spam-Schutz, neutrale Vorgabetexte.
 
 = 2.1.3 =
 * MGD Tools: Plugins an- und abschalten, Lizenz je Plugin.

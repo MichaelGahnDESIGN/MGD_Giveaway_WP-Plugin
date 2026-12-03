@@ -44,4 +44,9 @@ mgd_catalog_assert(is_file($runtime . '/includes/Kit/Platform/WordPress/Updater.
 $js = file_get_contents($runtime . '/assets/frontend.js');
 mgd_catalog_assert(strpos($js, 'fetch(form.action') === false && strpos($js, "fetch(form.getAttribute('action')") !== false, 'Formular sendet an die richtige Adresse');
 
+// nur ein Absende-Weg, kein onclick am Knopf
+$php = file_get_contents($runtime . '/includes/class-mgd-giveaway-plugin.php');
+mgd_catalog_assert(strpos($php, 'submit_fallback') === false, 'Anmeldung wird nur einmal gesendet');
+mgd_catalog_assert(strpos($php, "'footer_text' => '',") !== false, 'Keine Kontaktdaten als Vorgabe');
+
 echo "PASS Pluginversion, sieben Katalogeinträge, lokale Icons und vollständige Laufzeitdateien\n";

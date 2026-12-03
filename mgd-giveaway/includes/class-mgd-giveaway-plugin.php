@@ -219,6 +219,14 @@ class MGD_Giveaway_Plugin
         wp_enqueue_script('mgd-giveaway-frontend', MGD_GIVEAWAY_URL . 'assets/frontend.js', array(), MGD_GIVEAWAY_VERSION, true);
     }
 
+    // alte Vorgabe Texte raus, auch aus gespeicherten Formularen
+    private function drop_old_default($value)
+    {
+        $old = array('e18273da1883ba556c9a03765230e30c2368e5a90f0115e01b4e7781f71579bd', 'e1a6bc0ba383cb1a82071119fe47f19847a7a8e857100ffd44d18f021fc3fcf1');
+        $norm = trim(preg_replace('/\s+/', ' ', (string) $value));
+        return in_array(hash('sha256', $norm), $old, true) ? '' : $value;
+    }
+
     private function get_form_config($form_id)
     {
         $default = array(
@@ -239,7 +247,7 @@ class MGD_Giveaway_Plugin
             'confirm_body' => "Hallo,\n\nbitte bestätige deine Anmeldung über diesen Link:\n{confirm_url}",
             'confirm_message' => 'Bitte bestätige deine Anmeldung über den Link in deiner E-Mail. Danach ist der Download verfügbar.',
             'email_style' => array(
-                'brand_label' => '',
+                'brand_label' => get_bloginfo('name'),
                 'background' => '#ececec',
                 'card_background' => '#ffffff',
                 'text_color' => '#151515',
@@ -888,7 +896,7 @@ class MGD_Giveaway_Plugin
         };
 
         return array(
-            'brand_label' => isset($raw_style['brand_label']) ? sanitize_text_field($raw_style['brand_label']) : '',
+            'brand_label' => isset($raw_style['brand_label']) && '' !== $this->drop_old_default($raw_style['brand_label']) ? sanitize_text_field($raw_style['brand_label']) : get_bloginfo('name'),
             'background' => $color('background', '#ececec'),
             'card_background' => $color('card_background', '#ffffff'),
             'text_color' => $color('text_color', '#151515'),
@@ -897,7 +905,7 @@ class MGD_Giveaway_Plugin
             'button_text_color' => $color('button_text_color', '#ffffff'),
             'confirm_button_label' => isset($raw_style['confirm_button_label']) ? sanitize_text_field($raw_style['confirm_button_label']) : 'Anmeldung bestätigen',
             'download_button_label' => isset($raw_style['download_button_label']) ? sanitize_text_field($raw_style['download_button_label']) : 'Ratgeber herunterladen',
-            'footer_text' => isset($raw_style['footer_text']) ? sanitize_textarea_field($raw_style['footer_text']) : '',
+            'footer_text' => isset($raw_style['footer_text']) ? sanitize_textarea_field($this->drop_old_default($raw_style['footer_text'])) : '',
         );
     }
 
@@ -1190,8 +1198,7 @@ class MGD_Giveaway_Plugin
             $this->render_frontend_field($field);
         }
 
-        $submit_fallback = "var f=this.form||document.getElementById('" . $html_form_id . "');if(f){if(f.reportValidity&&!f.reportValidity()){return false;}this.disabled=true;this.textContent='Wird gesendet...';if(window.HTMLFormElement&&HTMLFormElement.prototype.submit){HTMLFormElement.prototype.submit.call(f);}else{f.submit();}return false;}";
-        echo '<button type="submit" form="' . esc_attr($html_form_id) . '" class="mgd-giveaway-submit" style="' . esc_attr($this->get_button_inline_style($config)) . '" onclick="' . esc_attr($submit_fallback) . '">' . esc_html($config['submit_button_label']) . '</button>';
+        echo '<button type="submit" form="' . esc_attr($html_form_id) . '" class="mgd-giveaway-submit" style="' . esc_attr($this->get_button_inline_style($config)) . '">' . esc_html($config['submit_button_label']) . '</button>';
         echo '</form>';
         echo '</div>';
 

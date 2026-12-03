@@ -695,12 +695,12 @@
 /*aktiver Editor-Reiter + Raster im schmalen Rahmen */
 .mgd-ui .mgd-tab.is-active { background: var(--mgd-ui-accent); border-color: var(--mgd-ui-accent); color: var(--mgd-ui-on-accent); }
 .mgd-ui .mgd-tab.is-active .dashicons { color: inherit; }
-.mgd-ui .mgd-builder-shell { grid-template-columns: 250px minmax(0, 1fr) 280px; }
+.mgd-ui .mgd-builder-shell { grid-template-columns: 210px minmax(0, 1fr) 290px; }
 .mgd-ui .mgd-field-inspector { min-width: 0; }
 .mgd-ui .mgd-field-inspector input, .mgd-ui .mgd-field-inspector select, .mgd-ui .mgd-field-inspector textarea { max-width: 100%; }
 .mgd-ui .mgd-field-inspector .mgd-field-row { grid-template-columns: 1fr; }
-@media (max-width: 1300px) {
-    .mgd-ui .mgd-builder-shell { grid-template-columns: 240px minmax(0, 1fr); }
+@media (max-width: 1180px) {
+    .mgd-ui .mgd-builder-shell { grid-template-columns: 200px minmax(0, 1fr); }
     .mgd-ui .mgd-field-inspector { grid-column: 1 / -1; }
 }
 @media (max-width: 782px) {
@@ -716,3 +716,22 @@
     .mgd-ui .mgd-admin .form-table td { padding-left: 0; padding-right: 0; }
     .mgd-ui .mgd-admin input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), .mgd-ui .mgd-admin select, .mgd-ui .mgd-admin textarea { max-width: 100%; width: 100%; box-sizing: border-box; }
 }
+
+/* Elemente Knöpfe: Text unter den Namen, nix umbrechen */
+.mgd-ui .mgd-builder-palette button { grid-template-columns: 38px minmax(0, 1fr); row-gap: 0; }
+.mgd-ui .mgd-builder-palette button > .dashicons, .mgd-ui .mgd-builder-palette button > span:first-child { grid-row: 1 / span 2; }
+.mgd-ui .mgd-builder-palette button strong, .mgd-ui .mgd-builder-palette button small { grid-column: 2; word-break: normal; overflow-wrap: normal; }
+/*Feld Einstellungen: Beschriftung oben */
+.mgd-ui .mgd-field-config label:not(.mgd-check-row) { display: block; }
+.mgd-ui .mgd-field-config label:not(.mgd-check-row) > span { display: block; margin-bottom: 4px; }
+.mgd-ui .mgd-field-config label:not(.mgd-check-row) > input, .mgd-ui .mgd-field-config label:not(.mgd-check-row) > select, .mgd-ui .mgd-field-config label:not(.mgd-check-row) > textarea { width: 100%; box-sizing: border-box; }
+/* Klick Flächen 44px, Entfernen im Dunkeln lesbar */
+.mgd-ui .mgd-admin input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=color]), .mgd-ui .mgd-admin select { min-height: 44px; }
+.mgd-ui .mgd-admin .mgd-remove-field.button-link-delete { color: var(--mgd-ui-text); text-decoration: underline; min-height: 44px; }
+/* Häkchen Zeile */
+.mgd-ui .mgd-field-inspector .mgd-check-row { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; min-height: 44px; }
+.mgd-ui .mgd-field-inspector .mgd-check-row input[type="checkbox"] { width: auto; flex: 0 0 auto; margin: 0; }
+.mgd-ui .mgd-field-inspector .mgd-check-row span { width: auto; }
+.mgd-ui .mgd-add-field strong { white-space: nowrap; }
+.mgd-ui .mgd-field-config label.mgd-required-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.mgd-ui .mgd-field-config label.mgd-required-toggle input[type="checkbox"] { width: auto; flex: 0 0 auto; margin: 0; }

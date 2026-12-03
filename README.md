@@ -55,6 +55,8 @@ Giveaway hat kein eigenes Hauptmenü mehr. Alles steht unter **MGD Tools › Giv
 
 Neu in 2.5.2: Oben auf der Giveaway-Seite kannst du zwischen **Automatisch, Hell und Dunkel** wählen. Die Farben sind jetzt Schwarz, Weiß und Rot. Die Anmeldung im Formular funktioniert wieder zuverlässig.
 
+Spam-Schutz: Höchstens 10 Anmeldungen je Internet-Adresse in 10 Minuten und 3 je E-Mail-Adresse pro Stunde. Trage im Formular unter **E-Mail** deinen eigenen Markennamen und deine Fußzeile (Impressum) ein.
+
 Neu in 2.1.3: Unter **MGD Tools** kannst du jedes MGD-Plugin mit einem Klick **aktivieren oder deaktivieren**. Bei jedem Plugin steht, ob eine **Lizenz** aktiv ist (z. B. „Gratis“ oder „Pro“).
 
 ## Erste Schritte

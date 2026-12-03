@@ -5,6 +5,10 @@
 - Neues einheitliches Layout, Farben nur Schwarz, Weiß und Rot.
 - Fehler behoben: Die Anmeldung im Formular landete mit JavaScript auf einer „Seite nicht gefunden“.
 - Verwaltung ist auch im dunklen Modus und auf dem Handy gut lesbar.
+- Fehler behoben: Eine Anmeldung wird nur noch einmal gespeichert.
+- Spam-Schutz: Anmeldungen sind je Internet-Adresse und je E-Mail-Adresse begrenzt.
+- Die Download-E-Mail geht nur beim ersten Klick auf den Bestätigungslink raus.
+- Vorgabetexte für E-Mail-Kopf und Fußzeile sind neutral. Bitte trage deine eigenen Angaben ein.
 
 ## [2.5.1] - 2026-12-03
 
