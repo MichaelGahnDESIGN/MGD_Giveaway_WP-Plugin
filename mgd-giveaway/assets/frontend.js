@@ -91,24 +91,26 @@
             credentials: 'same-origin',
             redirect: 'follow'
         }).then(function (response) {
+            // Fehlerseite nicht ansteuern, lieber Meldung im Formular
+            if (!response.ok) {
+                throw new Error(response.status === 429 ? 'too_many' : 'submit_failed');
+            }
+
             if (response.url && response.url !== window.location.href) {
                 window.location.href = response.url;
                 return;
             }
 
-            if (response.ok) {
-                window.location.reload();
-                return;
-            }
-
-            throw new Error('submit_failed');
-        }).catch(function () {
+            window.location.reload();
+        }).catch(function (err) {
             form.dataset.mgdSubmitting = '0';
             if (submitButton) {
                 submitButton.disabled = false;
                 submitButton.textContent = submitButton.dataset.mgdOriginalText || submitButton.textContent;
             }
-            setFormError(form, 'Die Anmeldung konnte nicht gesendet werden. Bitte lade die Seite neu und versuche es erneut.');
+            setFormError(form, err && err.message === 'too_many'
+                ? 'Zu viele Anmeldungen in kurzer Zeit. Bitte versuche es später noch einmal.'
+                : 'Die Anmeldung konnte nicht gesendet werden. Bitte lade die Seite neu und versuche es erneut.');
         });
     }
 

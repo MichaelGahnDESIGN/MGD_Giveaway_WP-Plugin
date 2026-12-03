@@ -1400,7 +1400,8 @@ class MGD_Giveaway_Plugin
                 continue;
             }
 
-            $value = isset($_POST[$name]) ? wp_unslash($_POST[$name]) : '';
+            // nur Text, keine Arrays
+            $value = isset($_POST[$name]) && is_string($_POST[$name]) ? wp_unslash($_POST[$name]) : '';
             if (!empty($field['required']) && '' === $value) {
                 wp_die(esc_html__('Bitte alle Pflichtfelder ausfüllen.', 'mgd-giveaway'));
             }
@@ -1418,6 +1419,10 @@ class MGD_Giveaway_Plugin
             }
 
             $data[$name] = $value;
+        }
+
+        if (!$this->passes_rate_limit($form_id, $email)) {
+            wp_die(esc_html__('Zu viele Anmeldungen in kurzer Zeit. Bitte versuche es später noch einmal.', 'mgd-giveaway'), '', array('response' => 429));
         }
 
         $data['_return_url'] = isset($_POST['mgd_giveaway_return_url']) ? esc_url_raw((string) wp_unslash($_POST['mgd_giveaway_return_url'])) : home_url('/');
@@ -1442,6 +1447,20 @@ class MGD_Giveaway_Plugin
 
         wp_safe_redirect($this->create_success_redirect_url($form_id, $config, $download_url));
         exit;
+    }
+
+    /* Limit je IP und je E-Mail */
+    private function passes_rate_limit($form_id, $email)
+    {
+        $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field((string) wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+        $ip_max = (int) apply_filters('mgd_giveaway_ip_limit', 10);
+        $mail_max = (int) apply_filters('mgd_giveaway_email_limit', 3);
+        $ok = (!$ip || mgd_giveaway_rate_ok('ip', $ip, $ip_max, 600))
+            && (!$email || mgd_giveaway_rate_ok('mail', $email, $mail_max, 3600));
+        if (!$ok) {
+            $this->add_log('warning', 'spam_rejected', 'Spam-Schutz: zu viele Anmeldungen.', array('form_id' => $form_id));
+        }
+        return $ok;
     }
 
     private function create_spam_token()
@@ -1590,10 +1609,12 @@ class MGD_Giveaway_Plugin
             );
             $this->add_log('info', 'double_opt_in_confirmed', 'Double-Opt-In bestätigt.', array('form_id' => (int) $payload['form_id'], 'submission_id' => (int) $submission->id));
             $this->send_notification_email((int) $payload['form_id'], $submission->email, $data);
+            $first_confirm = true;
         }
 
         $download_url = $this->get_masked_download_url((int) $payload['form_id'], (int) $config['download_attachment_id'], (int) $submission->id);
-        if (!empty($config['send_email']) && $submission->email && $download_url) {
+        // Download Mail nur beim ersten Klick
+        if (!empty($first_confirm) && !empty($config['send_email']) && $submission->email && $download_url) {
             $this->send_download_email($submission->email, $download_url, $config);
         }
 

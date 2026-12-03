@@ -27,6 +27,7 @@ jobs:
         run: |
           php tests/plugin-icon-test.php
           php tests/catalog-package.php
+          php tests/rate-limit-test.php
       - name: Release-Paket bauen
         shell: bash
         run: |
