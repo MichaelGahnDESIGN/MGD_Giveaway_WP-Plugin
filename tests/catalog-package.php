@@ -40,4 +40,8 @@ mgd_catalog_assert(false === strpos($bootstrap, 'type="color"') && false !== str
 mgd_catalog_assert(is_file($runtime . '/assets/icon-128x128.png') && is_file($runtime . '/assets/icon-256x256.png'), 'Icons 128 und 256');
 mgd_catalog_assert(false !== strpos(file_get_contents($runtime . '/uninstall.php'), "Setup::uninstall('mgd-giveaway-wordpress', 'wordpress')"), 'Abmeldung in uninstall.php');
 mgd_catalog_assert(is_file($runtime . '/includes/Kit/Platform/WordPress/Updater.php'), 'Baukasten vorhanden');
+// Anmelde-Formular: form.action waere das versteckte Feld
+$js = file_get_contents($runtime . '/assets/frontend.js');
+mgd_catalog_assert(strpos($js, 'fetch(form.action') === false && strpos($js, "fetch(form.getAttribute('action')") !== false, 'Formular sendet an die richtige Adresse');
+
 echo "PASS Pluginversion, sieben Katalogeinträge, lokale Icons und vollständige Laufzeitdateien\n";

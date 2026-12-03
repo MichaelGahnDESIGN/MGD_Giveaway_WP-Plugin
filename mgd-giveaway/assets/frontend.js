@@ -84,7 +84,8 @@
             return;
         }
 
-        fetch(form.action, {
+        // Feld "action" verdeckt form.action, darum Attribut lesen
+        fetch(form.getAttribute('action'), {
             method: 'POST',
             body: new FormData(form),
             credentials: 'same-origin',
