@@ -240,11 +240,11 @@ class MGD_Giveaway_Plugin
             'confirm_message' => 'Bitte bestätige deine Anmeldung über den Link in deiner E-Mail. Danach ist der Download verfügbar.',
             'email_style' => array(
                 'brand_label' => '',
-                'background' => '#d4cec6',
-                'card_background' => '#f8f4ef',
-                'text_color' => '#3d332f',
-                'muted_color' => '#746b66',
-                'accent_color' => '#ff9300',
+                'background' => '#ececec',
+                'card_background' => '#ffffff',
+                'text_color' => '#151515',
+                'muted_color' => '#5c5c5c',
+                'accent_color' => '#c8141e',
                 'button_text_color' => '#ffffff',
                 'confirm_button_label' => 'Anmeldung bestätigen',
                 'download_button_label' => 'Ratgeber herunterladen',
@@ -889,11 +889,11 @@ class MGD_Giveaway_Plugin
 
         return array(
             'brand_label' => isset($raw_style['brand_label']) ? sanitize_text_field($raw_style['brand_label']) : '',
-            'background' => $color('background', '#d4cec6'),
-            'card_background' => $color('card_background', '#f8f4ef'),
-            'text_color' => $color('text_color', '#3d332f'),
-            'muted_color' => $color('muted_color', '#746b66'),
-            'accent_color' => $color('accent_color', '#ff9300'),
+            'background' => $color('background', '#ececec'),
+            'card_background' => $color('card_background', '#ffffff'),
+            'text_color' => $color('text_color', '#151515'),
+            'muted_color' => $color('muted_color', '#5c5c5c'),
+            'accent_color' => $color('accent_color', '#c8141e'),
             'button_text_color' => $color('button_text_color', '#ffffff'),
             'confirm_button_label' => isset($raw_style['confirm_button_label']) ? sanitize_text_field($raw_style['confirm_button_label']) : 'Anmeldung bestätigen',
             'download_button_label' => isset($raw_style['download_button_label']) ? sanitize_text_field($raw_style['download_button_label']) : 'Ratgeber herunterladen',
@@ -1775,13 +1775,13 @@ class MGD_Giveaway_Plugin
 
         return '<!doctype html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:' . esc_attr($style['background']) . ';font-family:Arial,Helvetica,sans-serif;color:' . esc_attr($style['text_color']) . ';">'
             . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:' . esc_attr($style['background']) . ';margin:0;padding:28px 14px;"><tr><td align="center">'
-            . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:' . esc_attr($style['card_background']) . ';border:1px solid #c9c0b7;border-radius:8px;overflow:hidden;">'
+            . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:' . esc_attr($style['card_background']) . ';border:1px solid #d9d9d9;border-radius:8px;overflow:hidden;">'
             . '<tr><td style="padding:30px 32px 20px;border-bottom:4px solid ' . esc_attr($style['accent_color']) . ';">'
             . '<div style="font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:' . esc_attr($style['muted_color']) . ';font-weight:700;margin-bottom:10px;">' . esc_html($style['brand_label']) . '</div>'
             . '<h1 style="margin:0;color:' . esc_attr($style['text_color']) . ';font-size:30px;line-height:1.18;font-weight:800;">' . esc_html($headline) . '</h1>'
             . '</td></tr><tr><td style="padding:30px 32px;">'
             . $paragraphs . $button . $fallback
-            . '</td></tr><tr><td style="padding:22px 32px;background:#eee8e1;color:' . esc_attr($style['muted_color']) . ';font-size:13px;line-height:1.6;">'
+            . '</td></tr><tr><td style="padding:22px 32px;background:#f4f4f4;color:' . esc_attr($style['muted_color']) . ';font-size:13px;line-height:1.6;">'
             . $footer
             . '</td></tr></table></td></tr></table></body></html>';
     }
