@@ -1,5 +1,11 @@
 # Änderungen
 
+## [2.5.2] - 2026-12-03
+
+- Neues einheitliches Layout, Farben nur Schwarz, Weiß und Rot.
+- Fehler behoben: Die Anmeldung im Formular landete mit JavaScript auf einer „Seite nicht gefunden“.
+- Verwaltung ist auch im dunklen Modus und auf dem Handy gut lesbar.
+
 ## [2.5.1] - 2026-12-03
 
 - Eigene Primärfarbe aus MGD Tools jetzt auch auf Knöpfen, Schildern und Links, im Dunkel-Modus automatisch gut lesbar.

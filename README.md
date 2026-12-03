@@ -53,6 +53,8 @@ Anforderungen laut Plugin-Header (`mgd-giveaway/mgd-giveaway.php`) und `readme.t
 
 Giveaway hat kein eigenes Hauptmenü mehr. Alles steht unter **MGD Tools › Giveaway**. Oben auf der Seite sind Reiter: Dashboard, Neues Formular, Mail-Liste, Logs, E-Mail und Credits. Updates und „Weitere Plugins“ findest du direkt unter **MGD Tools**.
 
+Neu in 2.5.2: Oben auf der Giveaway-Seite kannst du zwischen **Automatisch, Hell und Dunkel** wählen. Die Farben sind jetzt Schwarz, Weiß und Rot. Die Anmeldung im Formular funktioniert wieder zuverlässig.
+
 Neu in 2.1.3: Unter **MGD Tools** kannst du jedes MGD-Plugin mit einem Klick **aktivieren oder deaktivieren**. Bei jedem Plugin steht, ob eine **Lizenz** aktiv ist (z. B. „Gratis“ oder „Pro“).
 
 ## Erste Schritte
