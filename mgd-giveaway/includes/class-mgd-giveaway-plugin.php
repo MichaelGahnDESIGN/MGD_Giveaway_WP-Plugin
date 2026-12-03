@@ -1460,7 +1460,9 @@ class MGD_Giveaway_Plugin
     private function passes_rate_limit($form_id, $email)
     {
         $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field((string) wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
-        $ip_max = (int) apply_filters('mgd_giveaway_ip_limit', 10);
+        // hinter Proxy / CDN per Filter echte IP liefern
+        $ip = (string) apply_filters('mgd_giveaway_client_ip', $ip);
+        $ip_max = (int) apply_filters('mgd_giveaway_ip_limit', 30);
         $mail_max = (int) apply_filters('mgd_giveaway_email_limit', 3);
         $ok = (!$ip || mgd_giveaway_rate_ok('ip', $ip, $ip_max, 600))
             && (!$email || mgd_giveaway_rate_ok('mail', $email, $mail_max, 3600));
