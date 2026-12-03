@@ -303,7 +303,7 @@ class MGD_Giveaway_Plugin
             'order' => 'DESC',
         ));
 
-        echo '<div class="wrap mgd-admin"><h1>MGD Giveaway</h1>';
+        echo '<div class="mgd-admin"><h2>Dashboard</h2>';
         $this->render_notices();
         echo '<div class="mgd-stats">';
         echo '<div><strong>' . esc_html(count($forms)) . '</strong><span>Formulare</span></div>';
@@ -350,7 +350,7 @@ class MGD_Giveaway_Plugin
             $active_tab = 'fields';
         }
 
-        echo '<div class="wrap mgd-admin mgd-editor-page"><div class="mgd-editor-header"><div><h1>' . esc_html($form_id ? 'Formular bearbeiten' : 'Neues Formular') . '</h1><p>Bearbeite Felder, Grundeinstellungen, Download, E-Mail und Vorschau in getrennten Bereichen.</p></div><div class="mgd-editor-actions"><button class="button button-primary mgd-editor-save" type="submit" form="mgd-giveaway-editor-form">Speichern</button><a class="button" href="' . esc_url(admin_url('admin.php?page=mgd-giveaway')) . '">Zurück</a></div></div>';
+        echo '<div class="mgd-admin mgd-editor-page"><div class="mgd-editor-header"><div><h2>' . esc_html($form_id ? 'Formular bearbeiten' : 'Neues Formular') . '</h2><p>Bearbeite Felder, Grundeinstellungen, Download, E-Mail und Vorschau in getrennten Bereichen.</p></div><div class="mgd-editor-actions"><button class="button button-primary mgd-editor-save" type="submit" form="mgd-giveaway-editor-form">Speichern</button><a class="button" href="' . esc_url(admin_url('admin.php?page=mgd-giveaway')) . '">Zurück</a></div></div>';
         $this->render_notices();
         echo '<form id="mgd-giveaway-editor-form" method="post" action="' . esc_url(admin_url('admin-post.php')) . '" novalidate>';
         wp_nonce_field('mgd_giveaway_save_form');
@@ -562,7 +562,7 @@ class MGD_Giveaway_Plugin
         }
 
         $settings = $this->get_settings();
-        echo '<div class="wrap mgd-admin"><h1>E-Mail Einstellungen</h1>';
+        echo '<div class="mgd-admin"><h2>E-Mail Einstellungen</h2>';
         $this->render_notices();
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="mgd-panel">';
         wp_nonce_field('mgd_giveaway_save_settings');
@@ -601,7 +601,7 @@ class MGD_Giveaway_Plugin
         $sql = "SELECT * FROM {$this->submission_table} WHERE {$where} ORDER BY created_at DESC LIMIT 200";
         $items = $params ? $wpdb->get_results($wpdb->prepare($sql, $params)) : $wpdb->get_results($sql);
 
-        echo '<div class="wrap mgd-admin"><h1>Mail-Liste</h1>';
+        echo '<div class="mgd-admin"><h2>Mail-Liste</h2>';
         $this->render_notices();
         echo '<form method="get" class="mgd-toolbar"><input type="hidden" name="page" value="mgd-giveaway"><input type="hidden" name="mgd_view" value="mail-list"><input type="search" name="s" value="' . esc_attr($search) . '" placeholder="E-Mail oder Daten suchen"><button class="button">Suchen</button> <a class="button" href="' . esc_url(admin_url('admin.php?page=mgd-giveaway&mgd_view=mail-list')) . '">Zurücksetzen</a></form>';
         echo '<div class="mgd-toolbar">';
@@ -691,7 +691,7 @@ class MGD_Giveaway_Plugin
         $logs = $params ? $wpdb->get_results($wpdb->prepare($sql, $params)) : $wpdb->get_results($sql);
         $storage = $this->get_log_storage_usage();
 
-        echo '<div class="wrap mgd-admin"><h1>Logs</h1>';
+        echo '<div class="mgd-admin"><h2>Logs</h2>';
         $this->render_notices();
         echo '<div class="mgd-stats"><div><strong>' . esc_html((string) $this->count_logs()) . '</strong><span>Log-Einträge</span></div><div><strong>' . esc_html($storage) . '</strong><span>Speicherverbrauch</span></div></div>';
         echo '<form method="get" class="mgd-toolbar"><input type="hidden" name="page" value="mgd-giveaway"><input type="hidden" name="mgd_view" value="logs"><input type="search" name="s" value="' . esc_attr($search) . '" placeholder="Logs durchsuchen"><select name="level"><option value="">Alle Level</option><option value="info" ' . selected($level, 'info', false) . '>Info</option><option value="warning" ' . selected($level, 'warning', false) . '>Warnung</option><option value="error" ' . selected($level, 'error', false) . '>Fehler</option></select><button class="button">Filtern</button> <a class="button" href="' . esc_url(admin_url('admin.php?page=mgd-giveaway&mgd_view=logs')) . '">Zurücksetzen</a></form>';
@@ -732,7 +732,7 @@ class MGD_Giveaway_Plugin
             array('logo' => 'dashicons.svg', 'name' => 'Dashicons', 'description' => 'WordPress-Icon-Font für Backend-Menüs und Admin-Oberfläche.', 'url' => 'https://developer.wordpress.org/resource/dashicons/', 'license' => 'GPL-2.0-or-later', 'commercial' => 'Kommerzielle Nutzung erlaubt.'),
         );
 
-        echo '<div class="wrap mgd-admin"><h1>Credits</h1>';
+        echo '<div class="mgd-admin"><h2>Credits</h2>';
         echo '<section class="mgd-panel"><h2>Michael Gahn DESIGN</h2><p>Website: <a href="https://Michael-Gahn.de" target="_blank" rel="noopener">Michael-Gahn.de</a></p><p>Impressum: <a href="https://michael-gahn.de/impressum" target="_blank" rel="noopener">michael-gahn.de/impressum</a></p></section>';
         echo '<section class="mgd-panel"><h2>Verwendete Tools</h2><div class="mgd-credit-list">';
 
