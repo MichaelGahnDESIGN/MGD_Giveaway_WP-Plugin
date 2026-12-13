@@ -4,7 +4,7 @@ Tags: download, forms, ebook, pdf, shortcode
 Requires at least: 6.0
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 2.5.3
+Stable tag: 2.5.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ Eine spätere WordPress.org-Ausgabe wird getrennt vorbereitet und enthält weder
 4. Shortcode wie `[mgd_giveaway id="123"]` in eine Seite einfügen.
 
 == Changelog ==
+
+= 2.5.4 =
+* Neues Design für MGD Tools: Menü mit Gruppen, übersichtliche Lizenz-Seite. "Pro buchen" nur ohne Pro, sonst "Konto verwalten" (Baukasten 1.24.0).
 
 = 2.5.3 =
 * Neuer Kasten „MGD Tools“ unter Dashboard > Aktualisierungen (nach Updates suchen, Seite im Lizenzsystem eintragen).
