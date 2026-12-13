@@ -53,6 +53,8 @@ Anforderungen laut Plugin-Header (`mgd-giveaway/mgd-giveaway.php`) und `readme.t
 
 Giveaway hat kein eigenes Hauptmenü mehr. Alles steht unter **MGD Tools › Giveaway**. Oben auf der Seite sind Reiter: Dashboard, Neues Formular, Mail-Liste, Logs, E-Mail und Credits. Updates und „Weitere Plugins“ findest du direkt unter **MGD Tools**.
 
+Neu in 2.5.5: Ist der Lizenzserver nicht erreichbar, bleibt Pro jetzt 7 Tage an. Danach läuft das Plugin mit den Free-Funktionen weiter. Klarere Hinweise im Lizenzmenü.
+
 Neu in 2.5.4: MGD Tools hat ein neues Design (Menü mit Gruppen, übersichtliche Lizenz-Seite). "Pro buchen" siehst du nur noch ohne Pro, sonst gibt es "Konto verwalten".
 
 Neu in 2.5.3: Unter Dashboard > Aktualisierungen gibt es jetzt den Kasten **MGD Tools**. Dort suchst du mit einem Klick nach neuen MGD-Versionen.
