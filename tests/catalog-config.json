@@ -1,6 +1,6 @@
 {
   "runtime": "mgd-giveaway",
   "main": "mgd-giveaway.php",
-  "version": "2.5.7",
+  "version": "2.5.8",
   "slug": "mgd-giveaway"
 }
