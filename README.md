@@ -98,7 +98,7 @@ Nach erfolgreicher Anmeldung zeigt das Plugin den Download-Button direkt anstell
 
 - Das Plugin selbst setzt keine Tracker und lädt keine fremden Skripte im Frontend.
 - Formulardaten und E-Mail-Adressen bleiben in deiner eigenen WordPress-Datenbank.
-- Die Update-Prüfung und „Installation melden“ laufen über theme.michael-gahn.de. Was dabei gesendet wird und wie du es abschaltest, steht unter MGD Tools.
+- Die Update-Prüfung und „Automatische Updates“ laufen über theme.michael-gahn.de. Was dabei gesendet wird und wie du es abschaltest, steht unter MGD Tools.
 - Details zu maskierten Downloads und DSGVO-Werkzeugen: Wiki-Seite „Datenschutz-und-Sicherheit“.
 
 ## Grenzen
